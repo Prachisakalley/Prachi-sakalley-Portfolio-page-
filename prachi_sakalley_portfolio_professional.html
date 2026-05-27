@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prachi Sakalley — WordPress Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;
+    --accent:#7c6ef0;--accent2:#a855f7;--gold:#d4a853;
+    --text:#f0eee8;--muted:#8a8898;--border:rgba(124,110,240,0.15);
+    --card:rgba(255,255,255,0.03);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+  nav{
+    position:sticky;top:0;left:0;right:0;z-index:100;
+    padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;
+    background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);
+    border-bottom:0.5px solid var(--border);
+  }
+  .logo{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:0.05em;color:var(--gold)}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    background:var(--accent);color:#fff;border:none;
+    padding:0.5rem 1.25rem;border-radius:6px;font-size:0.8rem;
+    letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;
+    font-family:'DM Sans',sans-serif;font-weight:500;transition:background 0.2s;
+  }
+  .nav-cta:hover{background:var(--accent2)}
+
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:6rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(124,110,240,0.12) 0%,transparent 70%),
+               radial-gradient(ellipse 40% 40% at 80% 80%,rgba(168,85,247,0.07) 0%,transparent 60%);
+  }
+  .hero-grid{
+    position:absolute;inset:0;opacity:0.04;
+    background-image:linear-gradient(var(--accent) 1px,transparent 1px),linear-gradient(90deg,var(--accent) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-inner{position:relative;z-index:1;max-width:800px}
+  .hero-role{
+    display:inline-block;background:rgba(124,110,240,0.1);
+    border:0.5px solid var(--accent);color:var(--accent);
+    padding:0.35rem 1rem;border-radius:100px;font-size:0.75rem;
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;
+    animation:fadeUp 0.8s ease both;
+  }
+  .hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.8rem,6vw,5rem);font-weight:600;line-height:1.1;margin-bottom:0.3rem;
+    animation:fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero-sub{
+    font-size:1rem;color:var(--muted);margin:1rem auto 2.5rem;max-width:560px;
+    font-weight:300;letter-spacing:0.02em;animation:fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 0.3s ease both}
+  .btn-primary{
+    background:var(--accent);color:#fff;text-decoration:none;
+    padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:500;
+    transition:transform 0.2s,background 0.2s;display:inline-block;
+  }
+  .btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-outline{
+    border:0.5px solid rgba(240,238,232,0.25);color:var(--text);text-decoration:none;
+    padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:400;
+    transition:border-color 0.2s,transform 0.2s;display:inline-block;
+  }
+  .btn-outline:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+  .stats-bar{
+    display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;
+    padding:2.5rem 2rem;
+    border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);
+    background:var(--bg2);animation:fadeUp 0.8s 0.4s ease both;
+  }
+  .stat{text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);display:block}
+  .stat-lbl{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+
+  section{padding:5rem 2rem}
+  .section-inner{max-width:1000px;margin:0 auto}
+  .section-tag{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:0.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;margin-bottom:1rem}
+  .section-title em{font-style:italic;color:var(--gold)}
+  .section-desc{color:var(--muted);max-width:560px;font-weight:300;font-size:0.95rem}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem}
+  .skill-card{
+    background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1.25rem;
+    transition:border-color 0.2s,transform 0.2s;
+  }
+  .skill-card:hover{border-color:rgba(124,110,240,0.4);transform:translateY(-3px)}
+  .skill-icon{font-size:1.5rem;margin-bottom:0.75rem}
+  .skill-name{font-weight:500;font-size:0.95rem;margin-bottom:0.5rem}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .tag{background:rgba(124,110,240,0.08);border:0.5px solid rgba(124,110,240,0.2);color:#b8b0f5;font-size:0.7rem;padding:0.2rem 0.55rem;border-radius:100px}
+
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:2.5rem}
+  .project-card{
+    background:var(--bg3);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;
+    transition:border-color 0.2s,transform 0.2s;
+  }
+  .project-card:hover{border-color:rgba(124,110,240,0.5);transform:translateY(-4px)}
+  .project-top{height:150px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative}
+  .p1{background:linear-gradient(135deg,rgba(124,110,240,0.15),rgba(168,85,247,0.1))}
+  .p2{background:linear-gradient(135deg,rgba(212,168,83,0.15),rgba(124,110,240,0.08))}
+  .p3{background:linear-gradient(135deg,rgba(20,184,166,0.12),rgba(124,110,240,0.1))}
+  .p4{background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(168,85,247,0.1))}
+  .p5{background:linear-gradient(135deg,rgba(34,197,94,0.1),rgba(124,110,240,0.1))}
+  .p6{background:linear-gradient(135deg,rgba(251,146,60,0.1),rgba(212,168,83,0.08))}
+  .project-badge{
+    position:absolute;top:1rem;right:1rem;
+    background:rgba(124,110,240,0.15);border:0.5px solid var(--accent);
+    color:var(--accent);font-size:0.65rem;letter-spacing:0.08em;
+    text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:100px;
+  }
+  .project-body{padding:1.25rem}
+  .project-title{font-weight:500;font-size:1rem;margin-bottom:0.4rem}
+  .project-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.9rem}
+  .project-stack{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .stack-tag{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);color:var(--muted);font-size:0.68rem;padding:0.2rem 0.5rem;border-radius:4px}
+
+  .exp-timeline{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.25rem}
+  .exp-card{
+    background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:1.75rem;
+    border-left:2px solid var(--accent);transition:border-color 0.2s;
+  }
+  .exp-card:hover{border-color:var(--accent2)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem}
+  .exp-role{font-weight:500;font-size:1.05rem}
+  .exp-company{color:var(--gold);font-size:0.85rem;margin-top:0.2rem}
+  .exp-period{background:rgba(124,110,240,0.1);border:0.5px solid var(--border);color:var(--accent);font-size:0.72rem;padding:0.25rem 0.75rem;border-radius:100px;white-space:nowrap}
+  .exp-points{list-style:none;margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem}
+  .exp-points li{font-size:0.85rem;color:var(--muted);padding-left:1rem;position:relative}
+  .exp-points li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:0.75rem}
+
+  .contact-section{background:var(--bg2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+  @media(max-width:640px){.contact-grid{grid-template-columns:1fr}}
+  .contact-info{display:flex;flex-direction:column;gap:1.25rem}
+  .contact-item{
+    display:flex;align-items:center;gap:1rem;
+    background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;
+    text-decoration:none;color:var(--text);transition:border-color 0.2s;
+  }
+  .contact-item:hover{border-color:rgba(124,110,240,0.4)}
+  .contact-icon{width:40px;height:40px;border-radius:10px;background:rgba(124,110,240,0.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .contact-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+  .contact-value{font-size:0.9rem;font-weight:400}
+  .contact-form{display:flex;flex-direction:column;gap:0.9rem}
+  .form-input{
+    background:rgba(255,255,255,0.04);border:0.5px solid var(--border);color:var(--text);
+    border-radius:10px;padding:0.85rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;
+    outline:none;transition:border-color 0.2s;
+  }
+  .form-input::placeholder{color:var(--muted)}
+  .form-input:focus{border-color:var(--accent)}
+  textarea.form-input{resize:vertical;min-height:110px}
+  .form-btn{
+    background:var(--accent);color:#fff;border:none;padding:0.85rem;border-radius:10px;
+    font-size:0.9rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;
+    transition:background 0.2s,transform 0.2s;
+  }
+  .form-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+
+  footer{text-align:center;padding:2rem;border-top:0.5px solid var(--border);font-size:0.8rem;color:var(--muted)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+  .fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">PS.</span>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <span class="hero-role">✦ WordPress Developer</span>
+    <h1>Prachi<br><em>Sakalley</em></h1>
+    <p class="hero-sub">B.Tech Computer Science graduate with hands-on experience building high-performance WordPress websites, WooCommerce platforms, and responsive web applications.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">5+</span><span class="stat-lbl">Projects Delivered</span></div>
+  <div class="stat"><span class="stat-num">2</span><span class="stat-lbl">Internships</span></div>
+  <div class="stat"><span class="stat-num">4 mo</span><span class="stat-lbl">Professional Exp.</span></div>
+  <div class="stat"><span class="stat-num">2026</span><span class="stat-lbl">B.Tech Graduate</span></div>
+</div>
+
+<section id="skills">
+  <div class="section-inner fade-in">
+    <p class="section-tag">✦ Technical Stack</p>
+    <h2 class="section-title">What I <em>Build With</em></h2>
+    <p class="section-desc">From WordPress architecture to frontend development — a comprehensive skill set for building modern web experiences.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">WordPress & CMS</div>
+        <div class="skill-tags">
+          <span class="tag">WordPress CMS</span><span class="tag">Elementor Pro</span><span class="tag">WooCommerce</span><span class="tag">BeTheme</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">Frontend</div>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Backend & Database</div>
+        <div class="skill-tags">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Laravel MVC</span><span class="tag">phpMyAdmin</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-name">Tools & Deployment</div>
+        <div class="skill-tags">
+          <span class="tag">Git & GitHub</span><span class="tag">cPanel</span><span class="tag">XAMPP</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Performance & SEO</div>
+        <div class="skill-tags">
+          <span class="tag">Core Web Vitals</span><span class="tag">Speed Optimization</span><span class="tag">Caching</span><span class="tag">Foundational SEO</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Quality & Testing</div>
+        <div class="skill-tags">
+          <span class="tag">Bug Fixing</span><span class="tag">Cross-Browser QA</span><span class="tag">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--bg2)">
+  <div class="section-inner fade-in">
+    <p class="section-tag">✦ Portfolio</p>
+    <h2 class="section-title">Selected <em>Projects</em></h2>
+    <p class="section-desc">Real-world builds from internships and personal work — spanning enterprise sites, e-commerce, performance, and custom development.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-top p1">🏢<span class="project-badge">Live</span></div>
+        <div class="project-body">
+          <div class="project-title">Enterprise Business Website</div>
+          <div class="project-desc">Fully customized corporate site with responsive Elementor layouts, interactive navigation, and PHP-powered contact forms with hooks.</div>
+          <div class="project-stack"><span class="stack-tag">WordPress</span><span class="stack-tag">Elementor</span><span class="stack-tag">PHP</span><span class="stack-tag">CSS3</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top p2">🛒<span class="project-badge">Live</span></div>
+        <div class="project-body">
+          <div class="project-title">E-commerce Store Platform</div>
+          <div class="project-desc">Complete WooCommerce storefront with product catalogs, cart customizations, payment gateway integration, and inventory management.</div>
+          <div class="project-stack"><span class="stack-tag">WooCommerce</span><span class="stack-tag">MySQL</span><span class="stack-tag">PHP</span><span class="stack-tag">JavaScript</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top p3">📄<span class="project-badge">Delivered</span></div>
+        <div class="project-body">
+          <div class="project-title">High-Conversion Landing Pages</div>
+          <div class="project-desc">Series of performance-optimized landing pages with fast load times, clean UX, and fluid animations built to drive conversions.</div>
+          <div class="project-stack"><span class="stack-tag">HTML5</span><span class="stack-tag">CSS3</span><span class="stack-tag">JavaScript</span><span class="stack-tag">WordPress</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top p4">⚡<span class="project-badge">Optimized</span></div>
+        <div class="project-body">
+          <div class="project-title">Production Speed Optimization</div>
+          <div class="project-desc">Audited live environments, implemented lazy loading, script minification, database cleanup, and caching to improve Core Web Vitals scores.</div>
+          <div class="project-stack"><span class="stack-tag">cPanel</span><span class="stack-tag">Caching Plugins</span><span class="stack-tag">Core Web Vitals</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top p5">🎨<span class="project-badge">Design</span></div>
+        <div class="project-body">
+          <div class="project-title">Multi-Client Theme Customization</div>
+          <div class="project-desc">Custom BeTheme and Elementor Pro builds for multiple clients — pixel-perfect across desktop, tablet, and mobile breakpoints.</div>
+          <div class="project-stack"><span class="stack-tag">BeTheme</span><span class="stack-tag">Elementor Pro</span><span class="stack-tag">Responsive CSS</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-top p6">🔌<span class="project-badge">Backend</span></div>
+        <div class="project-body">
+          <div class="project-title">Custom Plugin & Backend Dev</div>
+          <div class="project-desc">Built and configured custom WordPress plugins and PHP/MySQL backend functionalities to meet specific client project requirements.</div>
+          <div class="project-stack"><span class="stack-tag">PHP</span><span class="stack-tag">MySQL</span><span class="stack-tag">WordPress API</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner fade-in">
+    <p class="section-tag">✦ Work History</p>
+    <h2 class="section-title">Professional <em>Experience</em></h2>
+    <div class="exp-timeline">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">WordPress Developer Intern</div>
+            <div class="exp-company">Muskowl LLP — Udaipur, Rajasthan</div>
+          </div>
+          <span class="exp-period">Dec 2025 – Mar 2026</span>
+        </div>
+        <ul class="exp-points">
+          <li>Engineered high-performance WordPress websites using Elementor Pro and BeTheme with full multi-device responsiveness</li>
+          <li>Built custom backend logic using PHP scripting and optimized MySQL queries to meet complex project requirements</li>
+          <li>Resolved cross-plugin conflicts, conducted plugin audits, and improved overall site speed and stability</li>
+          <li>Collaborated on production deployments, client-requested UI modifications, and live server troubleshooting</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">WordPress Developer Intern</div>
+            <div class="exp-company">Yug Technology — Udaipur, Rajasthan</div>
+          </div>
+          <span class="exp-period">May 2025 – Jun 2025</span>
+        </div>
+        <ul class="exp-points">
+          <li>Built clean, high-converting landing pages using HTML5, CSS3, Bootstrap, and WordPress block editors</li>
+          <li>Executed theme customizations and verified plugin integrity aligned with corporate design requirements</li>
+          <li>Contributed to testing cycles, debugging, and maintenance workflows to improve runtime stability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2);padding:3rem 2rem">
+  <div class="section-inner fade-in" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem">
+    <div>
+      <p class="section-tag">✦ Education</p>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:0.3rem">B.Tech in Computer Science & Engineering</h3>
+      <p style="color:var(--gold);font-size:0.9rem">Pacific University, Udaipur, Rajasthan</p>
+    </div>
+    <span style="background:rgba(212,168,83,0.1);border:0.5px solid rgba(212,168,83,0.3);color:var(--gold);padding:0.5rem 1.25rem;border-radius:100px;font-size:0.8rem;letter-spacing:0.06em">2022 – 2026</span>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="section-inner fade-in">
+    <p class="section-tag">✦ Contact</p>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+    <p class="section-desc">Feel free to reach out to discuss opportunities, collaborations, or any questions about my work.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <a href="mailto:prachisakalley@gmail.com" class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">prachisakalley@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+919926573291" class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 99265 73291</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Udaipur, Rajasthan</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <input class="form-input" type="text" placeholder="Your Name">
+        <input class="form-input" type="email" placeholder="Your Email">
+        <input class="form-input" type="text" placeholder="Subject">
+        <textarea class="form-input" placeholder="Your message..."></textarea>
+        <button class="form-btn">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Prachi Sakalley — WordPress Developer © 2026</p>
+  <p style="margin-top:0.4rem;font-size:0.72rem;color:var(--muted)">Udaipur, Rajasthan · prachisakalley@gmail.com</p>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
